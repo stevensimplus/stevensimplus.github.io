@@ -4,20 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stevens Simplus</title>
-<meta name="claude:search" content="Personal academic website of an economist working on international trade and structural transformation. Visitors read short abstracts of working papers, download papers and a CV, and find teaching and contact details. Clean white scientific layout with a stylised chart of sectoral employment shares, serif type and red and blue accents.">
+<meta name="claude:search" content="Personal academic website of an economist working on international trade and structural transformation. A sidebar with profile photo, title and contact links sits beside tabs for research, teaching and CV; the site opens on the research tab with a list of working papers. Clean white scientific layout with serif type and red and blue accents.">
 <meta name="description" content="Stevens Simplus, PhD candidate in economics at the Université de Sherbrooke. Research on international trade, trade agreements and structural transformation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a5160,#a7adb8);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ea);--line:light-dark(#dfe3ea,#262c36);--pale:light-dark(#f3f6fa,#161b23);--agr:light-dark(#6a8f4e,#8fb871)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a5160,#a7adb8);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ea);--line:light-dark(#dfe3ea,#262c36);--pale:light-dark(#f3f6fa,#161b23)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 a{color:var(--blue)}a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
-.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1100px;margin-inline:auto}
+.page{display:none}.page.on{display:block}
+h2{font-size:clamp(30px,4vw,38px);margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -25,121 +24,101 @@ h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px);max-width:none}
+nav div{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;max-width:1120px;margin-inline:auto;padding:10px max(4vw,16px)}
 nav b{margin-right:auto;font-size:18px}
-nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
-nav a:hover{color:var(--red)}
+nav b a{color:var(--ink);text-decoration:none}
+nav .t{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;border-bottom:2px solid transparent}
+nav .t:hover{color:var(--red)}
+nav .t.on{border-color:var(--red);color:var(--red)}
 </style>
-<nav><div class="wrap"><b>Stevens Simplus</b><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="cv/Stevens_Simplus_CV.pdf">CV</a><a href="#contact">Contact</a></div></nav>
+<nav><div><b><a href="#research">Stevens Simplus</a></b><a class="t" href="#research">Research</a><a class="t" href="#teaching">Teaching</a><a class="t" href="#cv">CV</a></div></nav>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5vw,52px);line-height:1.05}
-.role{font-size:19px;color:var(--mute);margin:14px 0 18px}
-.hero p{max-width:60ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0;list-style:none}
-.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600}
-.btn.p{background:var(--red);color:#fff}.btn.s{border:1px solid var(--blue);color:var(--blue)}
-figure{margin:0}
-#fig{width:100%;height:auto;display:block}
-figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.shell{flex:1;width:100%;max-width:1120px;margin-inline:auto;padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+aside{position:sticky;top:84px}
+.photo{width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:56px;font-weight:600}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+aside h1{font-size:26px;margin:20px 0 6px}
+.ti{color:var(--mute);font-size:15px;line-height:1.45}
+.side{list-style:none;padding:0;margin:18px 0 0;font-size:15px}
+.side li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.side li:first-child{border-top:0}
+.int{font-size:15px;color:var(--mute);margin-top:18px}
+@media(max-width:780px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 18px;align-items:center}.photo{width:110px;font-size:34px}aside h1{margin-top:0}.side,.int{grid-column:1/-1}}
 </style>
-<header class="band"><div class="wrap hero">
-<div>
-<h1>Stevens Simplus</h1>
-<div class="role">PhD candidate in Economics, Université de Sherbrooke</div>
-<p>I study how international trade and demographic change reshape the sectoral structure of economies: which trade partners expand manufacturing, how services are blurring the boundaries of industry, why labor leaves agriculture slowly in poor countries, and who fills the care jobs created by aging.</p>
-<ul class="tags"><li>International trade</li><li>Trade agreements</li><li>Structural transformation</li><li>Development economics</li></ul>
-<div class="btns"><a class="btn p" href="#research">Working papers</a><a class="btn s" href="cv/Stevens_Simplus_CV.pdf">Download CV</a></div>
-</div>
-<figure>
-<svg id="fig" viewBox="0 0 520 360" role="img" aria-label="Stylised chart: as income rises, the employment share of agriculture falls, manufacturing rises then falls, and services expand">
-<g id="bars"></g>
-<g font-family="Literata,Georgia,serif" font-size="14" fill="var(--ink)">
-<line x1="40" y1="320" x2="500" y2="320" stroke="var(--ink)" stroke-width="1.2"/>
-<text x="40" y="346" fill="var(--mute)" font-size="13">Low income</text>
-<text x="500" y="346" fill="var(--mute)" font-size="13" text-anchor="end">High income</text>
-</g>
-<g id="calls" font-family="Literata,Georgia,serif" font-size="14"></g>
-</svg>
-<figcaption>Employment shares along the development path. Stylised illustration, not data.</figcaption>
-</figure>
-</div></header>
+<div class="shell">
+<aside>
+<div class="photo" id="ph"><img src="photo.jpg" alt="Stevens Simplus" onerror="this.remove();document.getElementById('ph').textContent='SS'"></div>
+<div><h1>Stevens Simplus</h1>
+<div class="ti">PhD candidate in Economics<br>Université de Sherbrooke</div></div>
+<p class="int">International trade · Trade agreements · Structural transformation · Development economics</p>
+<ul class="side">
+<li><a href="mailto:stevens.simplus@usherbrooke.ca">stevens.simplus@usherbrooke.ca</a></li>
+<li>Department of Economics, Université de Sherbrooke, Québec, Canada</li>
+<li><a href="cv/Stevens_Simplus_CV.pdf">CV (PDF)</a></li>
+</ul>
+</aside>
 
+<main>
 <style>
-#research{background:var(--pale);border-block:1px solid var(--line)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.head h2{font-size:clamp(30px,4vw,40px)}
-.head span{color:var(--mute);font-size:15px}
-.paper{padding:26px 0;border-top:1px solid var(--line)}
-.paper:first-of-type{border-top:0}
-.paper h3{font-size:clamp(20px,2.4vw,24px);max-width:48ch}
-.meta{color:var(--mute);font-size:15px;margin:8px 0 10px}
+.lead{max-width:68ch;margin:0 0 8px}
+.paper{padding:24px 0;border-top:1px solid var(--line)}
+.paper h3{font-size:clamp(19px,2.2vw,22px)}
+.meta{color:var(--mute);font-size:15px;margin:8px 0 4px}
 .meta em{color:var(--red);font-style:normal;font-weight:600}
-.paper p{margin:0;max-width:72ch}
-details{margin-top:10px}
+.paper p{margin:0 0 6px;max-width:72ch}
 summary{cursor:pointer;color:var(--blue);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px;font-size:15px}
-</style>
-<section id="research" class="band"><div class="wrap">
-<div class="head"><h2>Research</h2><span>Working papers</span></div>
-<div id="papers"></div>
-</div></section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,64px)}
-.two h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:16px}
+.links{font-size:15px}
+h3.sub{font-size:22px;margin:44px 0 4px}
 .list{list-style:none;padding:0;margin:0}
-.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .list li span{color:var(--red);font-weight:600;font-size:15px}
 .list small{display:block;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600;background:var(--red);color:#fff;margin-top:12px}
 </style>
-<section id="teaching" class="band"><div class="wrap two">
-<div><h2>Teaching</h2><ul class="list" id="teach"></ul></div>
-<div><h2>Other publications</h2><ul class="list" id="pubs"></ul></div>
-</div></section>
+<section id="research" class="page on">
+<h2>Research</h2>
+<p class="lead">My research studies how international trade and demographic change reshape the sectoral structure of economies.</p>
+<h3 class="sub" style="margin-top:28px">Working papers</h3>
+<div id="papers"></div>
+<h3 class="sub">Other publications</h3>
+<ul class="list" id="pubs"></ul>
+</section>
 
-<style>
-#contact{background:var(--blue);color:#fff}
-#contact h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:12px}
-#contact a{color:#fff}
-#contact p{margin:6px 0;max-width:60ch}
-footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mute)}
-</style>
-<section id="contact" class="band"><div class="wrap two">
-<div><h2>Contact</h2>
-<p>Department of Economics<br>Université de Sherbrooke<br>Sherbrooke, Québec, Canada</p></div>
-<div style="align-self:end">
-<p>Email: <a href="mailto:stevens.simplus@usherbrooke.ca">stevens.simplus@usherbrooke.ca</a></p>
-<p>Personal: <a href="mailto:simplustevens@gmail.com">simplustevens@gmail.com</a></p>
+<section id="teaching" class="page">
+<h2>Teaching</h2>
+<h3 class="sub" style="margin-top:20px">Université de Sherbrooke</h3>
+<ul class="list" id="teach"></ul>
+</section>
+
+<section id="cv" class="page">
+<h2>CV</h2>
+<p class="lead">PhD candidate in development economics at the Université de Sherbrooke (expected 2027), with nearly ten years of experience in applied economic analysis at the Inter-American Development Bank, international NGOs and research organizations.</p>
+<a class="btn" href="cv/Stevens_Simplus_CV.pdf">Download CV (PDF)</a>
+</section>
+</main>
 </div>
-</div></section>
-<footer class="wrap">© 2026 Stevens Simplus</footer>
+
+<style>footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}</style>
+<footer>© 2026 Stevens Simplus</footer>
 
 <script>
 {
 const papers=[
-{t:"Choosing Trade Partners: Predicting the Structural Effects of Trade Agreements",a:"",d:"December 2026",f:"papers/Simplus_Choosing_Trade_Partners.pdf",
-s:"The structural effects of trade agreements depend on comparative advantage relative to the partner, not on the partner's level of development. In an open-economy model of structural change with input–output linkages and non-homothetic demand, I derive a statistic built from initial trade shares, tariffs and trade elasticities that predicts the effect of an agreement on the manufacturing share without solving the counterfactual equilibrium. Across 741 bilateral agreements among 39 economies, it matches the full model with a correlation of 0.81 and identifies the partner that expands manufacturing most for 82% of economies. Applied to MERCOSUR, with tariff changes built line by line from the 19,405 tariff lines of the EU–MERCOSUR agreement, regional preferences raise the manufacturing share in Brazil and Argentina while the EU agreement lowers it."},
-{t:"Servicification and the Boundaries of Manufacturing: Rethinking Premature Deindustrialization",a:"",d:"December 2026",f:"papers/Simplus_Servicification.pdf",
-s:"Manufacturing increasingly relies on services bought from specialised suppliers at home and abroad. Using input–output and employment data for up to 82 economies over 1995–2022, I compare four boundaries of manufacturing employment. In the most export-oriented economies, measured manufacturing employment fell by 9.8 log points while all jobs embodied in manufacturing were stable. Premature deindustrialization is not a measurement artefact, but its nature changes. A calibrated model shows that, once the response of sales is accounted for, offshoring business services raised measured manufacturing employment in export-oriented economies."},
-{t:"Stuck on the Farm? Sectoral Risk, Insurance, and the Pace of Structural Transformation",a:"with Antoine Gervais",d:"November 2026",f:"papers/Gervais_Simplus_Stuck_on_the_Farm.pdf",
-s:"In developing economies, the sectors that absorb workers leaving agriculture are more volatile than agriculture itself. Instrumenting relative risk with the volatility of foreign demand across 50 developing and emerging economies, we find that a one-log-point increase in relative risk raises the agricultural employment share by about 1.2 to 1.3 percentage points over two to four years, while the relative wage of modern sectors falls. In a multi-sector model, giving the poorest economies the sectoral risk and insurance of the United States raises welfare by 0.9 to 1.9% of consumption."},
-{t:"Who Cares for Aging Societies? Immigration and the Reallocation of Employment toward Care in OECD Countries",a:"",d:"December 2026",f:"papers/Simplus_Who_Cares.pdf",
-s:"Using long differences for 33 OECD countries over 1995–2023, I show that the care employment share rose more where the population aged faster, and that natives filled about three quarters of the new care jobs. In an overlapping-generations model with age-specific demand, pay-as-you-go pensions and imperfectly substitutable native and immigrant labor, the interaction between aging and immigration depends on immigrants' share of the new care jobs. Better access of immigrants to care jobs would matter far more than their number."}
+{t:"Choosing Trade Partners: Predicting the Structural Effects of Trade Agreements",a:"",d:"December 2026"},
+{t:"Servicification and the Boundaries of Manufacturing: Rethinking Premature Deindustrialization",a:"",d:"December 2026"},
+{t:"Stuck on the Farm? Sectoral Risk, Insurance, and the Pace of Structural Transformation",a:"with Antoine Gervais",d:"November 2026"},
+{t:"Who Cares for Aging Societies? Immigration and the Reallocation of Employment toward Care in OECD Countries",a:"",d:"December 2026"}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("papers").innerHTML=papers.map(p=>`<article class="paper"><h3>${esc(p.t)}</h3><div class="meta">${p.a?`<em>${esc(p.a)}</em> · `:""}Working paper, ${esc(p.d)}</div><details><summary>Abstract</summary><p>${esc(p.s)}</p></details><div class="links"><a href="${p.f}">PDF</a></div></article>`).join("");
+document.getElementById("papers").innerHTML=papers.map(p=>`<article class="paper"><h3>${esc(p.t)}</h3><div class="meta">${p.a?`<em>${esc(p.a)}</em> · `:""}Working paper, ${esc(p.d)}</div>${p.s?`<details><summary>Abstract</summary><p>${esc(p.s)}</p></details>`:""}${p.f?`<div class="links"><a href="${esc(p.f)}">PDF</a></div>`:""}</article>`).join("");
 
 const teach=[
 ["2027","Advanced Microeconomics II","Lecturer · Master's and PhD · Winter 2027"],
 ["2026","International Trade","Lecturer · Master's and PhD"],
 ["2025","Microeconomic Analysis II","Lecturer · Undergraduate"],
 ["2024–25","Advanced Microeconomics; International Trade","Teaching assistant"]];
-document.getElementById("teach").innerHTML=teach.map(r=>`<li><span>${r[0]}</span><div>${esc(r[1])}<small>${esc(r[2])} · Université de Sherbrooke</small></div></li>`).join("");
+document.getElementById("teach").innerHTML=teach.map(r=>`<li><span>${r[0]}</span><div>${esc(r[1])}<small>${esc(r[2])}</small></div></li>`).join("");
 
 const pubs=[
 ["2021","Comment améliorer la pratique des politiques publiques en Haïti ?","AyiboPost (policy op-ed)"],
@@ -147,18 +126,13 @@ const pubs=[
 ["2016","Accompagner les entreprises pour négocier sur l'égalité professionnelle : une quasi-expérimentation","With A.-S. Bruno, N. Greenan and J. Tanguy · Conference presentation"]];
 document.getElementById("pubs").innerHTML=pubs.map(r=>`<li><span>${r[0]}</span><div>${esc(r[1])}<small>${esc(r[2])}</small></div></li>`).join("");
 
-const cols=[[72,10,18],[58,17,25],[42,23,35],[26,24,50],[14,19,67],[6,13,81]];
-const fills=["var(--agr)","var(--blue)","var(--red)"];
-const x0=40,W=460,bw=56,gap=(W-cols.length*bw)/(cols.length-1),H=230,base=320;
-let g="";
-cols.forEach((c,i)=>{let y=base;const x=x0+i*(bw+gap);c.forEach((v,k)=>{const h=v/100*H;y-=h;g+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${fills[k]}" opacity="${k==2?0.85:1}"/>`;});});
-document.getElementById("bars").innerHTML=g;
-const lx=i=>x0+i*(bw+gap)+bw/2;
-const call=(x,y,tx,ty,txt,col,anchor)=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--bg)" stroke="${col}" stroke-width="2"/><path d="M${x} ${y-4} L${x} ${ty+8} L${tx} ${ty+8}" stroke="var(--ink)" stroke-width="1" fill="none"/><text x="${tx}" y="${ty}" fill="var(--ink)" text-anchor="${anchor}" font-weight="600">${txt}</text>`;
-document.getElementById("calls").innerHTML=
-call(lx(0),base-0.36*H,lx(0)-28,40,"Agriculture","var(--agr)","start")+
-call(lx(2),base-0.535*H,lx(2)-28,68,"Manufacturing","var(--blue)","start")+
-call(lx(5),base-0.595*H,lx(5)+28,40,"Services","var(--red)","end");
+const ids=["research","teaching","cv"];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"research";
+document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==id));
+document.querySelectorAll("nav .t").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id));
+window.scrollTo(0,0);};
+window.addEventListener("hashchange",show);
+show();
 }
 </script>
 </body>
