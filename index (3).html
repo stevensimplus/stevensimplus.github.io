@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stevens Simplus</title>
+<meta name="claude:search" content="Personal academic website of an economist working on international trade and structural transformation. A sidebar with profile photo, title and contact links sits beside tabs for research, teaching and CV; the site opens on the research tab with a list of working papers. Clean white scientific layout with serif type and red and blue accents.">
+<meta name="description" content="Stevens Simplus, PhD candidate in economics at the Université de Sherbrooke. Research on international trade, trade agreements and structural transformation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a5160,#a7adb8);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ea);--line:light-dark(#dfe3ea,#262c36);--pale:light-dark(#f3f6fa,#161b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue)}a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0}
+.page{display:none}.page.on{display:block}
+h2{font-size:clamp(30px,4vw,38px);margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;max-width:1120px;margin-inline:auto;padding:10px max(4vw,16px)}
+nav b{margin-right:auto;font-size:18px}
+nav b a{color:var(--ink);text-decoration:none}
+nav .t{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;border-bottom:2px solid transparent}
+nav .t:hover{color:var(--red)}
+nav .t.on{border-color:var(--red);color:var(--red)}
+</style>
+<nav><div><b><a href="#research">Stevens Simplus</a></b><a class="t" href="#research">Research</a><a class="t" href="#teaching">Teaching</a><a class="t" href="#cv">CV</a></div></nav>
+
+<style>
+.shell{flex:1;width:100%;max-width:1120px;margin-inline:auto;padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+aside{position:sticky;top:84px}
+.photo{width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:56px;font-weight:600}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+aside h1{font-size:26px;margin:20px 0 6px}
+.ti{color:var(--mute);font-size:15px;line-height:1.45}
+.side{list-style:none;padding:0;margin:18px 0 0;font-size:15px}
+.side li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.side li:first-child{border-top:0}
+.int{font-size:15px;color:var(--mute);margin-top:18px}
+@media(max-width:780px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 18px;align-items:center}.photo{width:110px;font-size:34px}aside h1{margin-top:0}.side,.int{grid-column:1/-1}}
+</style>
+<div class="shell">
+<aside>
+<div class="photo" id="ph"><img src="photo.jpg" alt="Stevens Simplus" onerror="this.remove();document.getElementById('ph').textContent='SS'"></div>
+<div><h1>Stevens Simplus</h1>
+<div class="ti">PhD candidate in Economics<br>Université de Sherbrooke</div></div>
+<p class="int">International trade · Trade agreements · Structural transformation · Development economics</p>
+<ul class="side">
+<li><a href="mailto:stevens.simplus@usherbrooke.ca">stevens.simplus@usherbrooke.ca</a></li>
+<li>Department of Economics, Université de Sherbrooke, Québec, Canada</li>
+<li><a href="cv/Stevens_Simplus_CV.pdf">CV (PDF)</a></li>
+</ul>
+</aside>
+
+<main>
+<style>
+.lead{max-width:68ch;margin:0 0 8px}
+.paper{padding:24px 0;border-top:1px solid var(--line)}
+.paper h3{font-size:clamp(19px,2.2vw,22px)}
+.meta{color:var(--mute);font-size:15px;margin:8px 0 4px}
+.meta em{color:var(--red);font-style:normal;font-weight:600}
+.paper p{margin:0 0 6px;max-width:72ch}
+summary{cursor:pointer;color:var(--blue);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.links{font-size:15px}
+h3.sub{font-size:22px;margin:44px 0 4px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.list li span{color:var(--red);font-weight:600;font-size:15px}
+.list small{display:block;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600;background:var(--red);color:#fff;margin-top:12px}
+</style>
+<section id="research" class="page on">
+<h2>Research</h2>
+<p class="lead">My research studies how international trade and demographic change reshape the sectoral structure of economies.</p>
+<h3 class="sub" style="margin-top:28px">Working papers</h3>
+<div id="papers"></div>
+<h3 class="sub">Other publications</h3>
+<ul class="list" id="pubs"></ul>
+</section>
+
+<section id="teaching" class="page">
+<h2>Teaching</h2>
+<h3 class="sub" style="margin-top:20px">Université de Sherbrooke</h3>
+<ul class="list" id="teach"></ul>
+</section>
+
+<section id="cv" class="page">
+<h2>CV</h2>
+<p class="lead">PhD candidate in development economics at the Université de Sherbrooke (expected 2027), with nearly ten years of experience in applied economic analysis at the Inter-American Development Bank, international NGOs and research organizations.</p>
+<a class="btn" href="cv/Stevens_Simplus_CV.pdf">Download CV (PDF)</a>
+</section>
+</main>
+</div>
+
+<style>footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}</style>
+<footer>© 2026 Stevens Simplus</footer>
+
+<script>
+{
+const papers=[
+{t:"Choosing Trade Partners: Predicting the Structural Effects of Trade Agreements",a:"",d:"December 2026"},
+{t:"Servicification and the Boundaries of Manufacturing: Rethinking Premature Deindustrialization",a:"",d:"December 2026"},
+{t:"Stuck on the Farm? Sectoral Risk, Insurance, and the Pace of Structural Transformation",a:"with Antoine Gervais",d:"November 2026"},
+{t:"Who Cares for Aging Societies? Immigration and the Reallocation of Employment toward Care in OECD Countries",a:"",d:"December 2026"}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("papers").innerHTML=papers.map(p=>`<article class="paper"><h3>${esc(p.t)}</h3><div class="meta">${p.a?`<em>${esc(p.a)}</em> · `:""}Working paper, ${esc(p.d)}</div>${p.s?`<details><summary>Abstract</summary><p>${esc(p.s)}</p></details>`:""}${p.f?`<div class="links"><a href="${esc(p.f)}">PDF</a></div>`:""}</article>`).join("");
+
+const teach=[
+["2027","Advanced Microeconomics II","Lecturer · Master's and PhD · Winter 2027"],
+["2026","International Trade","Lecturer · Master's and PhD"],
+["2025","Microeconomic Analysis II","Lecturer · Undergraduate"],
+["2024–25","Advanced Microeconomics; International Trade","Teaching assistant"]];
+document.getElementById("teach").innerHTML=teach.map(r=>`<li><span>${r[0]}</span><div>${esc(r[1])}<small>${esc(r[2])}</small></div></li>`).join("");
+
+const pubs=[
+["2021","Comment améliorer la pratique des politiques publiques en Haïti ?","AyiboPost (policy op-ed)"],
+["2016","Pourquoi le département avec le plus grand taux de pauvreté a-t-il de meilleurs résultats scolaires ?","With J. C. Bruffaerts · Haïti Perspectives"],
+["2016","Accompagner les entreprises pour négocier sur l'égalité professionnelle : une quasi-expérimentation","With A.-S. Bruno, N. Greenan and J. Tanguy · Conference presentation"]];
+document.getElementById("pubs").innerHTML=pubs.map(r=>`<li><span>${r[0]}</span><div>${esc(r[1])}<small>${esc(r[2])}</small></div></li>`).join("");
+
+const ids=["research","teaching","cv"];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"research";
+document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==id));
+document.querySelectorAll("nav .t").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id));
+window.scrollTo(0,0);};
+window.addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
