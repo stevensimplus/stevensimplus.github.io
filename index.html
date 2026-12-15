@@ -115,6 +115,8 @@ h3.sub{font-size:22px;margin:44px 0 4px}
 <p class="lead"><strong>Research fields:</strong> International trade, structural transformation, development economics, macroeconomics, applied econometrics.</p>
 <h3 class="sub" style="margin-top:28px">Working papers</h3>
 <div id="papers"></div>
+<h3 class="sub">Work in progress</h3>
+<div id="wip"></div>
 <h3 class="sub">Other publications</h3>
 <ul class="list" id="pubs"></ul>
 </section>
@@ -141,11 +143,13 @@ h3.sub{font-size:22px;margin:44px 0 4px}
 const papers=[
 {t:"Choosing Trade Partners: Predicting the Structural Effects of Trade Agreements",a:"",d:"December 2026"},
 {t:"Servicification and the Boundaries of Manufacturing: Rethinking Premature Deindustrialization",a:"",d:"December 2026"},
-{t:"Stuck on the Farm? Sectoral Risk, Insurance, and the Pace of Structural Transformation",a:"with Antoine Gervais",d:"November 2026"},
+{t:"Stuck on the Farm? Sectoral Risk, Insurance, and the Pace of Structural Transformation",a:"with Antoine Gervais",d:"",w:1},
 {t:"Who Cares for Aging Societies? Immigration and the Reallocation of Employment toward Care in OECD Countries",a:"",d:"December 2026"}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("papers").innerHTML=papers.map(p=>`<article class="paper"><h3>${esc(p.t)}</h3><div class="meta">${p.a?`<em>${esc(p.a)}</em> · `:""}Working paper, ${esc(p.d)}</div>${p.s?`<details><summary>Abstract</summary><p>${esc(p.s)}</p></details>`:""}${p.f?`<div class="links"><a href="${esc(p.f)}">PDF</a></div>`:""}</article>`).join("");
+const card=p=>`<article class="paper"><h3>${esc(p.t)}</h3><div class="meta">${p.a?`<em>${esc(p.a)}</em>${p.d?" · ":""}`:""}${p.d?esc(p.d):""}</div>${p.s?`<details><summary>Abstract</summary><p>${esc(p.s)}</p></details>`:""}${p.f?`<div class="links"><a href="${esc(p.f)}">PDF</a></div>`:""}</article>`;
+document.getElementById("papers").innerHTML=papers.filter(p=>!p.w).map(card).join("");
+document.getElementById("wip").innerHTML=papers.filter(p=>p.w).map(card).join("");
 
 const teach=[
 ["2027","Advanced Microeconomics II","Lecturer · Master's and PhD · Winter 2027"],
