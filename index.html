@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stevens Simplus</title>
-<meta name="claude:search" content="Personal academic website of an economist working on international trade and structural transformation. A sidebar with profile photo, title and contact links sits beside tabs for research, teaching and CV; the site opens on the research tab with a list of working papers. Clean white scientific layout with serif type and red and blue accents.">
+<meta name="claude:search" content="Personal academic website of an economist working on international trade and structural transformation. A sidebar with profile photo, title and contact links sits beside tabs for research, teaching and CV; the site opens on a home tab with a welcome text, research interests and contact details, followed by tabs for research, teaching and CV. Clean white scientific layout with serif type and red and blue accents.">
 <meta name="description" content="Stevens Simplus, PhD candidate in economics at the Université de Sherbrooke. Research on international trade, trade agreements and structural transformation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ nav .t{color:var(--ink);text-decoration:none;font-size:16px;padding:10px 0;borde
 nav .t:hover{color:var(--red)}
 nav .t.on{border-color:var(--red);color:var(--red)}
 </style>
-<nav><div><b><a href="#research">Stevens Simplus</a></b><a class="t" href="#research">Research</a><a class="t" href="#teaching">Teaching</a><a class="t" href="#cv">CV</a></div></nav>
+<nav><div><b><a href="#home">Stevens Simplus</a></b><a class="t" href="#home">Home</a><a class="t" href="#research">Research</a><a class="t" href="#teaching">Teaching</a><a class="t" href="#cv">CV</a></div></nav>
 
 <style>
 .shell{flex:1;width:100%;max-width:1120px;margin-inline:auto;padding:clamp(28px,4vw,56px) max(4vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -44,6 +44,7 @@ aside h1{font-size:26px;margin:20px 0 6px}
 .side li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .side li:first-child{border-top:0}
 .int{font-size:15px;color:var(--mute);margin-top:18px}
+.shell.wide{grid-template-columns:minmax(0,1fr);max-width:900px}.shell.wide aside{display:none}
 @media(max-width:780px){.shell{grid-template-columns:minmax(0,1fr)}aside{position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 18px;align-items:center}.photo{width:110px;font-size:34px}aside h1{margin-top:0}.side,.int{grid-column:1/-1}}
 </style>
 <div class="shell">
@@ -51,7 +52,7 @@ aside h1{font-size:26px;margin:20px 0 6px}
 <div class="photo" id="ph"><img src="photo.jpg" alt="Stevens Simplus" onerror="this.remove();document.getElementById('ph').textContent='SS'"></div>
 <div><h1>Stevens Simplus</h1>
 <div class="ti">PhD candidate in Economics<br>Université de Sherbrooke</div></div>
-<p class="int">International trade · Trade agreements · Structural transformation · Development economics. Migration. Macroeconomics. Applied econometrics.</p>
+<p class="int">International trade · Structural transformation · Development economics · Macroeconomics · Applied econometrics</p>
 <ul class="side">
 <li><a href="mailto:stevens.simplus@usherbrooke.ca">stevens.simplus@usherbrooke.ca</a></li>
 <li>Department of Economics, Université de Sherbrooke, Québec, Canada</li>
@@ -61,7 +62,7 @@ aside h1{font-size:26px;margin:20px 0 6px}
 
 <main>
 <style>
-.lead{max-width:68ch;margin:0 0 8px}
+.lead{max-width:68ch;margin:0 0 14px}
 .paper{padding:24px 0;border-top:1px solid var(--line)}
 .paper h3{font-size:clamp(19px,2.2vw,22px)}
 .meta{color:var(--mute);font-size:15px;margin:8px 0 4px}
@@ -76,9 +77,40 @@ h3.sub{font-size:22px;margin:44px 0 4px}
 .list small{display:block;color:var(--mute);font-size:14px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600;background:var(--red);color:#fff;margin-top:12px}
 </style>
-<section id="research" class="page on">
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:40px}
+.hp{width:180px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:52px;font-weight:600;flex:none}
+.hp img{width:100%;height:100%;object-fit:cover;display:block}
+.hd h1{font-size:clamp(28px,4vw,36px)}
+.hd .ti{font-size:17px;margin-top:6px}
+#home h2{font-size:28px;margin:0;padding-bottom:12px;border-bottom:5px solid var(--ink)}
+#home h3{font-size:22px;margin:36px 0 10px}
+#home p{max-width:72ch;margin:16px 0}
+#home ul{margin:0;padding-left:22px}
+#home li{padding:3px 0}
+.ct p{margin:4px 0!important}
+</style>
+<section id="home" class="page">
+<div class="hd">
+<div class="hp" id="hp"><img src="photo.jpg" alt="Stevens Simplus" onerror="this.remove();document.getElementById('hp').textContent='SS'"></div>
+<div><h1>Stevens Simplus</h1><div class="ti">PhD Candidate in Economics<br>Université de Sherbrooke</div></div>
+</div>
+<h2>Welcome!</h2>
+<p>I am a PhD candidate in Economics at the <a href="https://www.usherbrooke.ca/">Université de Sherbrooke</a>.</p>
+<p>I am primarily interested in international trade and structural transformation, with a specific focus on trade agreements, global value chains, sectoral risk and labor reallocation, and the effects of population aging and immigration on the sectoral structure of employment.</p>
+<h3>Research Interests</h3>
+<ul><li>International Trade</li><li>Structural Transformation</li><li>Development Economics</li><li>Macroeconomics</li><li>Applied Econometrics</li></ul>
+<h3>Contact</h3>
+<div class="ct">
+<p>Email: <a href="mailto:stevens.simplus@usherbrooke.ca">stevens.simplus@usherbrooke.ca</a></p>
+<p>Address: Department of Economics, Université de Sherbrooke, 2500 boulevard de l’Université, Sherbrooke (Québec) J1K 2R1, Canada</p>
+</div>
+</section>
+
+<section id="research" class="page">
 <h2>Research</h2>
 <p class="lead">My research lies at the intersection of international trade, structural transformation and development economics. I study how trade agreements and global value chains reshape the sectoral composition of production and employment, how sectoral risk and incomplete insurance slow the movement of labor out of agriculture, and how population aging and immigration reallocate employment across sectors. My work combines quantitative general-equilibrium models with applied econometrics on large cross-country datasets.</p>
+<p class="lead"><strong>Research fields:</strong> International trade, structural transformation, development economics, macroeconomics, applied econometrics.</p>
 <h3 class="sub" style="margin-top:28px">Working papers</h3>
 <div id="papers"></div>
 <h3 class="sub">Other publications</h3>
@@ -94,7 +126,7 @@ h3.sub{font-size:22px;margin:44px 0 4px}
 <section id="cv" class="page">
 <h2>CV</h2>
 <p class="lead">PhD candidate in development economics at the Université de Sherbrooke (expected 2027), with nearly ten years of experience in applied economic analysis at the Inter-American Development Bank, international NGOs and research organizations.</p>
-<a class="btn" href="cv/Stevens_Simplus_CV.pdf">Download CV (PDF)</a>
+<a class="btn" href="CV/Stevens_Simplus_CV.pdf">Download CV (PDF)</a>
 </section>
 </main>
 </div>
@@ -126,8 +158,9 @@ const pubs=[
 ["2016","Accompagner les entreprises pour négocier sur l'égalité professionnelle : une quasi-expérimentation","With A.-S. Bruno, N. Greenan and J. Tanguy · Conference presentation"]];
 document.getElementById("pubs").innerHTML=pubs.map(r=>`<li><span>${r[0]}</span><div>${esc(r[1])}<small>${esc(r[2])}</small></div></li>`).join("");
 
-const ids=["research","teaching","cv"];
-const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"research";
+const ids=["home","research","teaching","cv"];
+const show=()=>{const h=location.hash.slice(1);const id=ids.includes(h)?h:"home";
+document.querySelector(".shell").classList.toggle("wide",id=="home");
 document.querySelectorAll(".page").forEach(s=>s.classList.toggle("on",s.id==id));
 document.querySelectorAll("nav .t").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id));
 window.scrollTo(0,0);};
