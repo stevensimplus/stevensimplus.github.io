@@ -146,7 +146,6 @@ const papers=[
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const card=p=>`<article class="paper"><h3>${esc(p.t)}</h3><div class="meta">${p.a?`<em>${esc(p.a)}</em>${p.d?" · ":""}`:""}${p.d?esc(p.d):""}</div>${p.s?`<details><summary>Abstract</summary><p>${esc(p.s)}</p></details>`:""}${p.f?`<div class="links"><a href="${esc(p.f)}">PDF</a></div>`:""}</article>`;
 document.getElementById("papers").innerHTML=papers.filter(p=>!p.w).map(card).join("");
-document.getElementById("wip").innerHTML=papers.filter(p=>p.w).map(card).join("");
 
 const teach=[
 ["2027","Advanced Microeconomics II","Lecturer · Master's and PhD · Winter 2027"],
